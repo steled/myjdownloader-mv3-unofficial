@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>steled/renovate-config"
+    "github>steled/renovate-config",
+    "helpers:pinGitHubActionDigests"
   ],
   "enabledManagers": [
     "npm",
@@ -30,6 +31,13 @@
         "node"
       ],
       "allowedVersions": "/^\\d*[02468]\\.\\d+\\.\\d+$/"
+    },
+    {
+      "description": "Automerge patch updates of actions and shared workflows, only with green checks",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "ignoreTests": false
     }
   ]
 }
